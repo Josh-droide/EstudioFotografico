@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | NOVA STUDIO</title>
+    
+    <!-- El único CSS que necesitas -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ENCABEZADO  -->
+    <header class="encabezado">
+        <a class="marca" href="index.html" aria-label="NOVA STUDIO, inicio">
+            <img src="logof.png" alt="Logo de NOVA" class="logo">
+            <span class="nombre-marca">
+                NOVA <span class="texto-studio">STUDIO</span>
+            </span>
+        </a>
+
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a href="index.html#inicio">Inicio</a>
+            <a href="index.html#estudio">El estudio</a>
+            <a href="index.html#contacto">Contacto</a>
+            <a href="login.html">Iniciar Sesión</a>
+        </nav>
+    </header>
+
+    <!-- APARTADO DE LOGIN -->
+    <main class="contenedor-auth">
+        <div class="caja-auth">
+            
+            <!-- Botón de registro arriba a la derecha -->
+            <div class="btn-esquina-auth">
+                <a href="registro.html">Registrarse</a>
+            </div>
+
+            <h2>INICIAR SESIÓN</h2>
+
+            <form id="formLogin">
+                <div class="grupo-input">
+                    <label for="loginEmail">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="tu@correo.com">
+                </div>
+
+                <div class="grupo-input">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="••••••••">
+                </div>
+
+                <!-- Usamos tu botón clásico de NOVA STUDIO -->
+                <button type="submit" class="boton" style="width: 100%; cursor: pointer;">
+                    INGRESAR
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </form>
+
+            <a href="index.html" class="volver-inicio"> Volver a NOVA STUDIO</a>
+        </div>
+    </main>
+
+    
+ 
+
+  <!-- CONEXIÓN AL JS EXTERNO DE LOGIN -->
+    <script src="auth_login.js"></script>
+
+</body>
+</html>

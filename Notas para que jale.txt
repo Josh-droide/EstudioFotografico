@@ -1,0 +1,86 @@
+1. el sql:
+-- create database base_datos_estudiofotografico
+use base_datos_estudiofotografico;
+
+
+
+ -- create table registro(id int auto_increment primary key,nombre VARCHAR(100) NOT NULL,email VARCHAR(100) UNIQUE, contraseña varchar(100))
+ -- create table usuarios (id INT AUTO_INCREMENT PRIMARY KEY FIRST, nombre VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE,contraseña varchar(100), rol ENUM('administrador', 'programador ', 'tester','usuario') DEFAULT 'usuario' NOT NULL);
+-- create table historial_usuarios(id int auto_increment primary key,nombre VARCHAR(100) NOT NULL,email VARCHAR(100) UNIQUE, contraseña varchar(100));
+
+
+
+
+
+
+/*
+DELIMITER //
+
+CREATE TRIGGER after_registro_update
+AFTER UPDATE ON registro
+FOR EACH ROW
+BEGIN
+    -- Actualizar los datos en la tabla usuarios basándose en el correo antiguo
+    UPDATE usuarios 
+    SET nombre = NEW.nombre, 
+        email = NEW.email, 
+        `contraseña` = NEW.`contraseña`
+    WHERE email = OLD.email;
+END;
+//
+DELIMITER ;
+*/
+
+
+/*
+
+
+
+DELIMITER //
+
+CREATE TRIGGER after_registro_insert
+AFTER INSERT ON registro
+FOR EACH ROW
+BEGIN
+    -- 1. Copiar a la tabla usuarios con el email y el rol 'usuario' por defecto
+    INSERT INTO usuarios (nombre, email, `contraseña`, rol) 
+    VALUES (NEW.nombre, NEW.email, NEW.`contraseña`, 'usuario');
+
+    -- 2. Guardar en el historial de usuarios
+    INSERT INTO historial_usuarios (nombre, email, `contraseña`) 
+    VALUES (NEW.nombre, NEW.email, NEW.`contraseña`);
+END;
+//
+DELIMITER ;
+
+*/
+
+
+2.
+cosas para que  sirva en su maquina 
+1 si tiene MySQLworkbrench 
+ponga en la conexión su contrseña del root 
+
+
+
+notas extras 
+para que me sirva 
+use el explorador integrado de vscode
+
+asi que por  si acaso 
+
+va tener algo asi para el php 
+y dentro de esta ruta 
+
+C:\Users\---\OneDrive\Documentos\Estudio-Fotografico-NOVA>
+
+va a ejecutar:
+
+php -S localhost:8000
+
+
+y ya después cambia lo que le salga en el explorador integrado por 
+
+http://localhost:8000/index.html
+
+y rezo por que sirva 

@@ -1,0 +1,838 @@
+
+/* ==========================
+   NOVA STUDIO - ESTUDIO FOTOGRÁFICO
+   
+   ========================== */
+
+:root {
+    --negro: #080808;
+    --negro-suave: #111111;
+    --blanco: #ffffff;
+    --gris: #a5a5a5;
+    --gris-oscuro: #292929;
+    --plata: #a8a9ad;
+    --dorado: #d8b638;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: "Montserrat", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ==========================
+   ENCABEZADO
+   ========================== */
+
+.encabezado {
+    width: 100%;
+    min-height: 88px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    background-color: var(--negro);
+    border-bottom: 1px solid var(--gris-oscuro);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nombre-marca {
+    color: var(--blanco);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.texto-studio {
+    color: var(--plata);
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navegacion a {
+    color: #d0d0d0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.navegacion a:hover {
+    color: var(--blanco);
+}
+
+/* ==========================
+   PORTADA PRINCIPAL
+   ========================== */
+
+.portada {
+    min-height: calc(100vh - 88px);
+    padding: 70px 24px 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #1b1b1b 0%,
+            #0d0d0d 48%,
+            #080808 78%
+        );
+}
+
+.contenido-portada {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LOGO CENTRAL */
+
+.logo-central {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo-central img {
+    display: block;
+    width: 400px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* TEXTOS DE PORTADA */
+
+.etiqueta {
+    color: var(--gris);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    line-height: 1.8;
+}
+
+.contenido-portada h1 {
+    margin-top: 15px;
+    font-size: clamp(76px, 15vw, 170px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 15px;
+    padding-left: 15px;
+}
+
+.linea-decorativa {
+    width: 65px;
+    height: 2px;
+    margin: 30px 0;
+    background-color: var(--blanco);
+}
+
+.contenido-portada h2 {
+    font-size: clamp(23px, 4vw, 39px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.contenido-portada h2 span {
+    color: var(--gris);
+    font-weight: 300;
+}
+
+.descripcion {
+    max-width: 470px;
+    margin-top: 20px;
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+/* ==========================
+   BOTÓN DESCUBRE NOVA
+   ========================== */
+
+.boton {
+    margin-top: 35px;
+    min-height: 52px;
+    padding: 0 25px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #777777;
+    color: var(--blanco);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.boton:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+    border-color: var(--blanco);
+}
+
+.boton span {
+    font-size: 17px;
+}
+
+/* ==========================
+   INDICADOR INFERIOR
+   ========================== */
+
+.indicador {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.indicador span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+}
+
+/* ==========================
+   PORTAFOLIO FOTOGRÁFICO
+   ========================== */
+
+.portafolio {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 25px 80px;
+    background-color: #101010;
+    text-align: center;
+    scroll-margin-top: 0;
+}
+
+.titulo-portafolio {
+    color: var(--blanco);
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.linea-portafolio {
+    width: 50px;
+    height: 2px;
+    background-color: var(--dorado);
+    margin: 0 auto 38px;
+}
+
+/* FILTROS */
+
+.filtros-portafolio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.filtro {
+    padding: 9px 25px;
+    border: 1px solid #414141;
+    border-radius: 30px;
+    background-color: transparent;
+    color: var(--blanco);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.filtro:hover {
+    border-color: var(--dorado);
+}
+
+.filtro.activo {
+    background-color: var(--dorado);
+    color: #101010;
+    border-color: var(--dorado);
+}
+
+/* GALERÍA: CUADROS MÁS GRANDES */
+
+.galeria-portafolio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* CONTENEDOR DE CADA FOTOGRAFÍA */
+
+.foto-portafolio {
+    width: 100%;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #101010;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: aparecer-foto 0.35s ease;
+}
+
+/* MOSTRAR LA IMAGEN COMPLETA */
+
+.foto-portafolio img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.foto-portafolio:hover img {
+    transform: scale(1.02);
+}
+
+/* OCULTAR FOTOS AL FILTRAR */
+
+.foto-portafolio.oculta {
+    display: none;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+
+@keyframes aparecer-foto {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   PRESENTACIÓN DEL ESTUDIO
+   ========================== */
+
+.presentacion {
+    padding: 90px 24px;
+    text-align: center;
+    background-color: var(--negro-suave);
+    border-top: 1px solid var(--gris-oscuro);
+}
+
+.presentacion h2 {
+    margin-top: 20px;
+    font-size: clamp(25px, 4vw, 40px);
+    font-weight: 400;
+}
+
+.presentacion > p:last-child {
+    max-width: 600px;
+    margin: 20px auto 0;
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+/* ==========================
+   PIE DE PÁGINA
+   ========================== */
+
+footer {
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    background-color: var(--negro);
+}
+
+footer p {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+footer span {
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ==========================
+   ADAPTACIÓN A TABLETAS
+   ========================== */
+
+@media (max-width: 850px) {
+
+    .galeria-portafolio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .filtros-portafolio {
+        gap: 10px;
+    }
+
+    .foto-portafolio {
+        min-height: 250px;
+    }
+
+    .foto-portafolio img {
+        max-height: 500px;
+    }
+}
+
+/* ==========================
+   ADAPTACIÓN A CELULARES
+   ========================== */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 17px 5%;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nombre-marca {
+        font-size: 22px;
+        letter-spacing: 5px;
+    }
+
+    .navegacion {
+        width: 100%;
+        justify-content: center;
+        gap: clamp(13px, 4vw, 24px);
+    }
+
+    .navegacion a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .portada {
+        min-height: 75vh;
+        min-height: 75svh;
+        padding: 65px 22px 85px;
+    }
+
+    .logo-central {
+        margin-bottom: 25px;
+    }
+
+    .logo-central img {
+        width: 280px;
+        max-width: 85%;
+    }
+
+    .etiqueta {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .contenido-portada h1 {
+        letter-spacing: 7px;
+        padding-left: 7px;
+    }
+
+    .linea-decorativa {
+        margin: 25px 0;
+    }
+
+    .contenido-portada h2 {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .descripcion {
+        font-size: 13px;
+    }
+
+    .indicador {
+        bottom: 24px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    /* PORTAFOLIO EN CELULARES */
+
+    .portafolio {
+        padding: 35px 16px 60px;
+    }
+
+    .titulo-portafolio {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .linea-portafolio {
+        margin-bottom: 28px;
+    }
+
+    .filtros-portafolio {
+        gap: 9px;
+        margin-bottom: 25px;
+    }
+
+    .filtro {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .galeria-portafolio {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .foto-portafolio {
+        min-height: 200px;
+    }
+
+    .foto-portafolio img {
+        width: 100%;
+        height: auto;
+        max-height: 550px;
+        object-fit: contain;
+    }
+
+    .presentacion {
+        padding: 65px 24px;
+    }
+}
+
+/* ==========================
+   ACCESIBILIDAD
+   MOVIMIENTO REDUCIDO
+   ========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ==========================
+   FORMULARIOS (LOGIN / REGISTRO)
+   ========================== */
+
+/* Centra el formulario en la pantalla */
+.contenedor-auth {
+    min-height: calc(100vh - 88px); /* Resta la altura del encabezado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center, #1b1b1b 0%, #0d0d0d 48%, #080808 78%);
+}
+
+/* La caja contenedora del formulario */
+.caja-auth {
+    background-color: var(--negro-suave);
+    border: 1px solid var(--gris-oscuro);
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Botón de Registro en la esquina superior derecha de la caja */
+.btn-esquina-auth {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.btn-esquina-auth a {
+    color: var(--dorado);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.btn-esquina-auth a:hover {
+    color: var(--blanco);
+}
+
+/* Título del formulario */
+.caja-auth h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+    color: var(--blanco);
+}
+
+/* Campos de entrada (Inputs y Labels) */
+.grupo-input {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 11px;
+    color: var(--gris);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: transparent;
+    border: 1px solid var(--gris-oscuro);
+    color: var(--blanco);
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.grupo-input input:focus {
+    border-color: var(--plata);
+}
+
+.grupo-input input::placeholder {
+    color: #555;
+}
+
+/* Enlace para volver al inicio */
+.volver-inicio {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: var(--gris);
+    font-size: 11px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.volver-inicio:hover {
+    color: var(--blanco);
+}
+
+/* CSS para el carrucel*/
+/* ==========================
+   CARRUSEL NATIVO NOVA
+   ========================== */
+.container-carrusel-nova {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+    border: 1px solid var(--gris-oscuro);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #000;
+    position: relative;
+}
+
+.carousel-inner-nativo {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Altura fija del carrusel */
+}
+
+.carousel-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ocultas por defecto */
+    transition: opacity 0.8s ease-in-out; /* Efecto de desvanecimiento suave */
+    z-index: 1;
+}
+
+/* La imagen activa se muestra */
+.carousel-item.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: filter 0.3s ease;
+}
+
+.carousel-item.active img:hover {
+    filter: brightness(1);
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    .carousel-inner-nativo {
+        height: 300px;
+    }
+}
+
+/*estilo para la pagina de la bienvenida */
+
+/* ==========================
+   PANTALLA DE BIENVENIDA
+   ========================== */
+
+/* Centra la caja en toda la pantalla */
+.pantalla-bienvenida {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(ellipse at center, #1b1b1b 0%, #0d0d0d 48%, #080808 78%);
+}
+
+/* La caja contenedora */
+.caja-bienvenida {
+    text-align: center;
+    background-color: var(--negro-suave, #111111);
+    padding: 60px 40px;
+    border: 1px solid var(--gris-oscuro, #292929);
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    animation: aparecer-bienvenida 0.8s ease;
+}
+
+/* Animación suave al cargar */
+@keyframes aparecer-bienvenida {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo-bienvenida {
+    width: 80px;
+    margin-bottom: 20px;
+}
+
+/* Título */
+.caja-bienvenida h1 {
+    color: var(--blanco, #ffffff);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+/* Texto descriptivo */
+.caja-bienvenida p {
+    color: var(--gris, #a5a5a5);
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Botón (Usa la clase .boton que ya tienes en tu index, 
+   pero le forzamos que se adapte a la caja) */
+.caja-bienvenida .boton {
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+}
