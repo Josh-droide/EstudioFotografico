@@ -1,29 +1,27 @@
 <?php
-session_start(); // Inicia la sesión de PHP
+session_start(); 
 include 'conexion.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $email = $_POST['email'];
+    $correo = $_POST['email']; // En login.html el input se llama email
     $contrasena = $_POST['password'];
 
-    // Buscamos al usuario en la tabla 'usuarios' (que tiene el rol)
-    $sql = "SELECT * FROM usuarios WHERE email = '$email' AND `contraseña` = '$contrasena'";
+    // Buscamos en la nueva tabla usuarios y nueva columna correo
+    $sql = "SELECT * FROM usuarios WHERE correo = '$correo' AND contraseña = '$contrasena'";
     $resultado = $conexion->query($sql);
 
     if ($resultado->num_rows > 0) {
-        // Guardamos sus datos
         $usuario = $resultado->fetch_assoc();
         
-        // Guardamos los datos en la sesión de PHP
+        // Guardamos en sesión
         $_SESSION['usuario_nombre'] = $usuario['nombre'];
-        $_SESSION['usuario_email'] = $usuario['email'];
+        $_SESSION['usuario_correo'] = $usuario['correo']; 
         $_SESSION['usuario_rol'] = $usuario['rol'];
 
-        // Respuesta para el JavaScript
-        if ($usuario['rol'] == 'usuario') {
-            echo "Login exitoso:usuario";
+        if ($usuario['rol'] == 'admin') {
+            echo "Login exitoso:admin";
         } else {
-            echo "Login exitoso:admin"; 
+            echo "Login exitoso:usuario"; 
         }
     } else {
         echo "Credenciales incorrectas";

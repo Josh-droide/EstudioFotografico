@@ -1,14 +1,13 @@
 <?php
-$host = "localhost"; // o "127.0.0.1"
-$user = "root"; // Tu usuario de MySQL (por defecto es root)
-$password = ""; // Tu contraseña de MySQL (si le pusiste una, ponla aquí)
-$db = "base_datos_estudiofotografico"; // El nombre exacto de tu BD
+$host = "localhost"; 
+$user = "root"; 
+$password = "Porygon2#0233"; // Tu contraseña de MySQL Workbench
+$db = "estudio_fotografico"; // <--- Nuevo nombre de la BD
 
 $conexion = new mysqli($host, $user, $password, $db);
 
 if ($conexion->connect_error) {
     die("Error de conexión: " . $conexion->connect_error);
 }
-$conexion->set_charset("utf8");
-
+$conexion->set_charset("utf8mb4");
 ?>
