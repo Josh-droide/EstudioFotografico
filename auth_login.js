@@ -21,11 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Buscamos si la respuesta contiene la palabra clave
                 if (data.includes("Login exitoso:usuario")) {
-                    window.location.href = "panel_usuario.php"; 
-                } 
-                else if (data.includes("Login exitoso:admin")) {
-                    window.location.href = "panel_admin.php"; 
-                } 
+                    window.location.href = "index.php"; 
+                }  
                 else {
                     // Si no es ninguna de las dos, mostramos la alerta limpia
                     alert(data.trim()); 

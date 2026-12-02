@@ -85,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
 
             <br>
-            <a href="index.html" class="volver-inicio">← Ir a la página principal</a>
+            <a href="index.php" class="volver-inicio">← Ir a la página principal</a>
         </div>
     </main>
 

@@ -22,7 +22,7 @@ if (!isset($_SESSION['usuario'])) {
             <img src="logof.png" alt="Logo NOVA" class="logo-bienvenida">
             <h1>¡Bienvenido, <?php echo $_SESSION['usuario']; ?>!</h1>
             <p>Has iniciado sesión correctamente en NOVA STUDIO.</p>
-            <a href="index.html" class="boton">ENTRAR AL SITIO</a>
+            <a href="index.php" class="boton">ENTRAR AL SITIO</a>
         </div>
     </main>
 </body>

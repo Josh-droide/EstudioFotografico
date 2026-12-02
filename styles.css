@@ -836,3 +836,26 @@ footer span {
     justify-content: center;
     width: 100%;
 }
+
+.btn-usuario {
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    padding: 0; /* Importante para que la imagen no se desplace */
+    overflow: hidden; /* Recorta la imagen si se sale del círculo */
+}
+
+/* Nuevo estilo para la imagen dentro del botón */
+.img-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la imagen llene el círculo sin deformarse */
+    border-radius: 50%; /* Hace que la imagen sea redonda */
+}
