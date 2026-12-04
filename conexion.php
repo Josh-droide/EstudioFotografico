@@ -1,7 +1,7 @@
 <?php
 $host = "localhost"; 
 $user = "root"; 
-$password = "Porygon2#0233"; // Tu contraseña de MySQL Workbench
+$password = ""; // Tu contraseña de MySQL Workbench
 $db = "estudio_fotografico"; // <--- Nuevo nombre de la BD
 
 $conexion = new mysqli($host, $user, $password, $db);

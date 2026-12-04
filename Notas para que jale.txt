@@ -1,86 +1,118 @@
-1. el sql:
--- create database base_datos_estudiofotografico
-use base_datos_estudiofotografico;
+primero que nada se uso una conexión a una base de datos MySQL worbrech si es necesario correrlo en otra computadora se deberían hacer cambios al archivo "conexión.php"
+ya depende de cada caso que tipos de cambios se deban de hacer 
 
 
+2.EL SQL
+un resumen de las tablas que se usuraron y los trigger para los diferentes tipos de cambios e inserciones que afectan a las diferentes tablas 
 
- -- create table registro(id int auto_increment primary key,nombre VARCHAR(100) NOT NULL,email VARCHAR(100) UNIQUE, contraseña varchar(100))
- -- create table usuarios (id INT AUTO_INCREMENT PRIMARY KEY FIRST, nombre VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE,contraseña varchar(100), rol ENUM('administrador', 'programador ', 'tester','usuario') DEFAULT 'usuario' NOT NULL);
--- create table historial_usuarios(id int auto_increment primary key,nombre VARCHAR(100) NOT NULL,email VARCHAR(100) UNIQUE, contraseña varchar(100));
+-- Create Database estudio_fotografico;
+    Use estudio_fotografico;
+   /* 
+    CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    correo VARCHAR(100) NOT NULL UNIQUE,
+    contraseña VARCHAR(255) NOT NULL,
+    rol ENUM('usuario', 'admin') DEFAULT 'usuario' -- Importante para el panel de admin
+    estado ENUM('activo', 'inactivo') DEFAULT 'activo';
+);
+
+-- 3. Tabla CLIENTES (Copia de seguridad/Historial)
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    servicios TEXT, -- Aquí se guardará un resumen de los servicios solicitados
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Tabla SERVICIOS (Catálogo)
+CREATE TABLE servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    cantidad_fotos INT NOT NULL,
+    tamaño_fotos VARCHAR(50), -- Ejemplo: "10x15 cm"
+    precio DECIMAL(10, 2) NOT NULL
+    imagen VARCHAR(255) DEFAULT 'default.jpg';
+);
+
+-- 5. Tabla SOLICITUDES (Pedidos)
+CREATE TABLE solicitudes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_servicio VARCHAR(100) NOT NULL,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    solicitante VARCHAR(100) NOT NULL,
+    estado ENUM('solicitado', 'en proceso', 'finalizado') DEFAULT 'solicitado'
+);
 
 
-
-
-
-
-/*
+-- Trigger 1: Al registrar un usuario nuevo, copiarlo a la tabla clientes
 DELIMITER //
-
-CREATE TRIGGER after_registro_update
-AFTER UPDATE ON registro
+CREATE TRIGGER after_insert_usuario
+AFTER INSERT ON usuarios
 FOR EACH ROW
 BEGIN
-    -- Actualizar los datos en la tabla usuarios basándose en el correo antiguo
-    UPDATE usuarios 
-    SET nombre = NEW.nombre, 
-        email = NEW.email, 
-        `contraseña` = NEW.`contraseña`
-    WHERE email = OLD.email;
-END;
-//
+    INSERT INTO clientes (nombre, telefono, servicios)
+    VALUES (NEW.nombre, NEW.telefono, 'Ninguno aún');
+END; //
 DELIMITER ;
-*/
 
-
-/*
-
-
-
+-- Trigger 2: Al actualizar un usuario, actualizar sus datos en la tabla clientes
 DELIMITER //
-
-CREATE TRIGGER after_registro_insert
-AFTER INSERT ON registro
+CREATE TRIGGER after_update_usuario
+AFTER UPDATE ON usuarios
 FOR EACH ROW
 BEGIN
-    -- 1. Copiar a la tabla usuarios con el email y el rol 'usuario' por defecto
-    INSERT INTO usuarios (nombre, email, `contraseña`, rol) 
-    VALUES (NEW.nombre, NEW.email, NEW.`contraseña`, 'usuario');
-
-    -- 2. Guardar en el historial de usuarios
-    INSERT INTO historial_usuarios (nombre, email, `contraseña`) 
-    VALUES (NEW.nombre, NEW.email, NEW.`contraseña`);
-END;
-//
+    UPDATE clientes 
+    SET nombre = NEW.nombre, telefono = NEW.telefono
+    WHERE nombre = OLD.nombre AND telefono = OLD.telefono; 
+    -- Nota: Lo ideal sería tener el id del usuario en clientes, pero por ahora lo enlazamos por nombre/teléfono
+END; //
 DELIMITER ;
 
 */
+ 
+
+Y tercero antes de los casos que me de la ia para que jale esta madre en otra maquina 
+
+ debes de poder correr código ".php", si no creo que esta madre no serviría sin el código en  php 
 
 
-2.
-cosas para que  sirva en su maquina 
-1 si tiene MySQLworkbrench 
-ponga en la conexión su contrseña del root 
+
+1. Software Base (El Entorno)
+La opción más sencilla es instalar un paquete todo-en-uno como XAMPP o Laragon. Esto instalará Apache, PHP y MySQL/MariaDB de una vez.
+
+PHP: Es el lenguaje que interpreta tu código. Necesitas una versión 7.4 o superior (tu código usa mysqli, que es estándar).
+
+MySQL: El servidor de base de datos (tu proyecto usa MySQL Workbench, pero XAMPP trae su propio MySQL/MariaDB que funciona igual).
+
+Apache: El servidor web que ejecuta los archivos .php.
+
+2. La Base de Datos (estudio_fotografico)
+La otra computadora no tendrá tu base de datos automáticamente. Debes hacer un respaldo y restaurarlo allí.
+
+Paso A (en tu PC): Abre MySQL Workbench, haz clic derecho en tu base de datos estudio_fotografico, selecciona "Data Export" y exporta todas las tablas como un archivo .sql.
+
+Paso B (en la otra PC): Abre phpMyAdmin (o Workbench), crea una base de datos vacía llamada estudio_fotografico, ve a la pestaña "Import" y sube el archivo .sql que generaste.
+
+3. Configuración de PHP (Importante)
+El código usa la clase mysqli para conectarse a la base de datos. En algunas instalaciones de PHP, esta extensión viene desactivada por defecto.
+
+Debes abrir el archivo php.ini (puedes encontrarlo en la carpeta de instalación de PHP o XAMPP) y asegurarte de que la línea extension=mysqli (o extension=php_mysqli.dll en Windows) no tenga un punto y coma (;) al inicio. Si lo tiene, quítalo y guarda el archivo. Luego reinicia el servidor web .
+
+4. El Código y las Imágenes
+Copia toda la carpeta de tu proyecto (con los archivos .php, .css, .js y la carpeta imagenes/) y colócala dentro de la carpeta pública del servidor de la otra PC (por ejemplo, htdocs en XAMPP o www en Laragon).
+
+Ajusta la conexión: Si la otra PC usa una contraseña de MySQL diferente (por ejemplo, XAMPP suele dejar la contraseña de root vacía), deberás editar el archivo conexion.php y cambiar la variable $password para que coincida con la de ese equipo.
+
+5. Ejecución
+Una vez hecho todo lo anterior, la persona solo debe encender el servidor (Apache y MySQL) desde el panel de control (XAMPP/Laragon) y entrar en su navegador a:
+http://localhost/nombre_de_tu_carpeta/index.php
+
+Si al abrir la página sale un error de "Class 'mysqli' not found", es porque olvidaron el paso 3. Si sale un error de "Access denied", es porque la contraseña en conexion.php no es la correcta para esa computadora.
 
 
 
-notas extras 
-para que me sirva 
-use el explorador integrado de vscode
-
-asi que por  si acaso 
-
-va tener algo asi para el php 
-y dentro de esta ruta 
-
-C:\Users\---\OneDrive\Documentos\Estudio-Fotografico-NOVA>
-
-va a ejecutar:
-
-php -S localhost:8000
 
 
-y ya después cambia lo que le salga en el explorador integrado por 
-
-http://localhost:8000/index.html
-
-y rezo por que sirva 
