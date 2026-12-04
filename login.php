@@ -12,6 +12,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($resultado->num_rows > 0) {
         $usuario = $resultado->fetch_assoc();
+
+        // NUEVO: Verificamos si está activo
+        if ($usuario['estado'] == 'inactivo') {
+            echo "Tu cuenta ha sido desactivada. Contacta al administrador.";
+            exit(); // Detenemos la ejecución
+        }
+
+         // Guardamos en sesión
+        $_SESSION['usuario_id'] = $usuario['id']; // Guardamos el ID (nos servirá para las solicitudes)
         
         // Guardamos en sesión
         $_SESSION['usuario_nombre'] = $usuario['nombre'];

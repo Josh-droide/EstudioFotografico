@@ -31,19 +31,7 @@ if (isset($_POST['cambiar_rol'])) {
     <title>Panel Admin | NOVA STUDIO</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .btn-salir { background: #c33764; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-size: 12px; font-weight: bold; transition: 0.3s; }
-        .btn-salir:hover { background: #a32a51; }
-        
-        /* Estilos de la tabla */
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; color: white; font-size: 13px; }
-        th, td { padding: 12px 10px; border-bottom: 1px solid var(--gris-oscuro); text-align: left; }
-        th { background-color: #1a1a1a; color: var(--dorado); }
-        select { padding: 8px; background: #111; color: white; border: 1px solid var(--gris-oscuro); border-radius: 5px; }
-        .btn-actualizar { padding: 8px 12px; background: var(--dorado); color: black; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
-        .btn-actualizar:hover { background: #e6c84a; }
-    </style>
+    
 </head>
 <body>
 
@@ -111,7 +99,7 @@ if (isset($_POST['cambiar_rol'])) {
             </div>
 
             <br><br>
-            <a href="index.html" class="volver-inicio">← Ir a la página principal</a>
+            <a href="index.php" class="volver-inicio">← Ir a la página principal</a>
         </div>
     </main>
 

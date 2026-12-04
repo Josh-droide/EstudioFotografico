@@ -48,9 +48,9 @@ $rol_usuario = $logueado ? $_SESSION['usuario_rol'] : '';
                     alt="Logo de NOVA"
                     class="logo">
 
-                <span class="nombre-marca">
-                    NOVA <span class="texto-studio">STUDIO</span>
-                </span>
+                    <span class="nombre-marca">
+                        NOVA <span class="texto-studio">STUDIO</span>
+                    </span>
 
             </a>
 
@@ -62,10 +62,20 @@ $rol_usuario = $logueado ? $_SESSION['usuario_rol'] : '';
                 <a href="#contacto">Contacto</a>
 
                 <?php if ($logueado): ?>
-                    <!-- MENÚ DESPLEGABLE DE USUARIO -->
+                    <!-- ENLACES PRINCIPALES PARA USUARIO/ADMIN -->
+                    <?php if ($rol_usuario === 'admin'): ?>
+                        <a href="admin_usuarios.php">Usuarios</a>
+                        <a href="admin_servicios.php">Servicios</a>
+                        <a href="admin_solicitudes.php">Solicitudes</a>
+                    <?php else: ?>
+                        <a href="servicios.php">Ver Servicios</a>
+                        <a href="mis_solicitudes.php">Mis Solicitudes</a>
+                    <?php endif; ?>
+
+                    <!-- MENÚ DESPLEGABLE DEL PERFIL -->
                     <div class="menu-usuario-contenedor">
                         <button class="btn-usuario" id="btnUsuario" aria-label="Menú de usuario">
-                            <img src="imagenes/Usuario.jpeg" alt="Foto de perfil " class="img-avatar">
+                            <img src="imagenes/Usuario.jpeg" alt="Foto de perfil" class="img-avatar">
                         </button>
 
                         <div class="dropdown-usuario" id="dropdownUsuario">
@@ -74,14 +84,13 @@ $rol_usuario = $logueado ? $_SESSION['usuario_rol'] : '';
                                 <p class="correo-usuario"><?php echo $correo_usuario; ?></p>
                             </div>
                             <div class="acciones-usuario">
-                                <!-- Redirigimos al panel dependiendo del rol -->
-                                <a href="<?php echo ($rol_usuario === 'admin') ? 'panel_admin.php' : 'panel_usuario.php'; ?>" class="btn-accion">Ver cuenta</a>
+                                <a href="<?php echo ($rol_usuario === 'admin') ? 'panel_admin.php' : 'panel_usuario.php'; ?>" class="btn-accion">Mi Perfil</a>
                                 <a href="cerrar_sesion.php" class="btn-accion cerrar">Cerrar Sesión</a>
                             </div>
                         </div>
                     </div>
                 <?php else: ?>
-                    <!-- SI NO ESTÁ LOGUEADO, MOSTRAMOS LOS BOTONES -->
+                    <!-- BOTONES DE INVITADO -->
                     <div id="botonesInvitado" style="display: flex; gap: 32px;">
                         <a href="login.html">Iniciar Sesión</a>
                         <a href="registro.html">Registrarse</a>
